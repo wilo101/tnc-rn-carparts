@@ -1,0 +1,1 @@
+{"name":"tnc-server","version":"0.1.0","private":true,"type":"commonjs","scripts":{"start":"node --no-warnings index.js","test":"node --no-warnings --test test/api.test.js"},"engines":{"node":">=22.5"}}

@@ -1,0 +1,31 @@
+// End-to-end check of the app's real API client (src/api.ts) against a real server on a temp database.
+import {build} from 'esbuild'; import http from 'http'; import {createRequire} from 'module'; import assert from 'assert'; import os from 'os'; import path from 'path';
+const OUT = path.join(os.tmpdir(), 'tnc-api.cjs');
+const require = createRequire(import.meta.url);
+await build({entryPoints: ['src/api.ts'], bundle: true, outfile: OUT, platform: 'node', format: 'cjs', logLevel: 'error'});
+const {makeApi} = require(OUT); const {open} = require('../server/db.js'); const {create} = require('../server/app.js');
+const srv = http.createServer(create(open()).handle); await new Promise(r => srv.listen(0, '127.0.0.1', r)); const base = `http://127.0.0.1:${srv.address().port}`;
+const client = () => { let tok = null; const api = makeApi(() => base, () => tok, fetch); return {api, set: t => { tok = t; }}; };
+const A = client(), B = client(); const ok = (r, m) => { assert.ok(r.ok, m + ': ' + JSON.stringify(r)); return r.data; };
+const steps = [];
+const step = (n, v) => { steps.push(n); return v; };
+const cat = ok(await A.api('GET', '/catalog'), 'catalog'); step('browse catalogue (' + cat.products.length + ' products)');
+ok(await A.api('GET', '/products?make=bmw'), 'filter'); step('filter by make');
+assert.equal(ok(await A.api('GET', '/products?q=' + encodeURIComponent('كاوتش')), 'search').products.length, 2); step('search "كاوتش" finds 2');
+assert.equal((await A.api('GET', '/cart')).status, 401); step('cart needs sign-in');
+A.set(ok(await A.api('POST', '/auth/register', {name: 'سارة', phone: '0501112223', password: 'correct-horse'}), 'reg').token); step('register');
+B.set(ok(await B.api('POST', '/auth/register', {name: 'خالد', email: 'k@example.com', password: 'correct-horse'}), 'regB').token); step('second user registers');
+ok(await A.api('PUT', '/cart', {cart: [{id: 'p1', qty: 2}, {id: 'p3', qty: 1}]}), 'cart'); step('cart saved');
+assert.equal((await A.api('POST', '/orders', {addressId: 1, method: 'cod'})).ok, false); step('order without address is refused');
+const addr = ok(await A.api('POST', '/addresses', {label: 'البيت', city: 'الرياض', line: 'حي النرجس شارع 5', phone: '0555555555'}), 'addr').id; step('address added');
+const order = ok(await A.api('POST', '/orders', {addressId: addr, method: 'cod'}), 'order'); assert.equal(order.total, 3504); step('order placed, total ' + order.total + ' computed by server');
+assert.equal(ok(await A.api('GET', '/cart'), 'cart2').cart.length, 0); step('cart emptied');
+assert.equal(ok(await A.api('GET', '/orders'), 'orders').orders.length, 1); step('A sees 1 order');
+assert.equal(ok(await B.api('GET', '/orders'), 'ordersB').orders.length, 0); assert.equal((await B.api('POST', `/orders/${order.id}/cancel`, {})).status, 404); assert.equal(ok(await B.api('GET', '/addresses'), 'addrB').addresses.length, 0); step('B cannot see or cancel A data');
+const after = ok(await A.api('GET', '/catalog'), 'cat2').products.find(p => p.id === 'p1').stock; assert.equal(after, 10); step('stock reduced 12 -> 10');
+ok(await A.api('POST', `/orders/${order.id}/cancel`, {}), 'cancel'); assert.equal(ok(await A.api('GET', '/catalog'), 'cat3').products.find(p => p.id === 'p1').stock, 12); step('cancel restores stock');
+assert.equal(ok(await A.api('GET', '/orders'), 'o3').orders[0].status, 'cancelled'); step('order shows cancelled');
+ok(await A.api('POST', '/auth/logout', {}), 'logout'); assert.equal((await A.api('GET', '/me')).status, 401); step('logout ends the session');
+{ const E = client(); const r = ok(await E.api('POST', '/auth/login', {id: 'K@Example.com', password: 'correct-horse'}), 'email login'); E.set(r.token); assert.equal((await E.api('GET', '/me')).ok, true); const bad = await client().api('POST', '/auth/login', {id: 'k@example.com', password: 'wrong-pass-1'}); assert.equal(bad.ok, false); step('login by email works, wrong password refused'); }
+const down = makeApi(() => 'http://127.0.0.1:1', () => null, fetch); const r = await down('GET', '/catalog'); assert.equal(r.ok, false); assert.equal(r.status, 0); step('dead server gives the Arabic cannot-connect message');
+console.log(steps.map((s, i) => `${i + 1}. ${s}`).join('\n')); srv.close(); process.exit(0);

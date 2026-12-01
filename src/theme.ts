@@ -1,0 +1,2 @@
+export const C = {navy: '#011840', navy2: '#0B2A63', sky: '#82CAFF', skySoft: '#E3F1FF', grey: '#E6E8EC', greyText: '#586170', white: '#FFFFFF', ink: '#011840', red: '#CC1019', green: '#1F7A3C', greenBg: '#E4F5E9', card: '#F1F5F9', line: '#E8ECF1'};
+export const F = {reg: 'IBMPlexSansArabic_400Regular', med: 'IBMPlexSansArabic_500Medium', semi: 'IBMPlexSansArabic_600SemiBold', bold: 'IBMPlexSansArabic_700Bold'};
