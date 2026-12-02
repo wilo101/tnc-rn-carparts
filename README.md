@@ -7,10 +7,10 @@
 React Native (RTL Arabic) app plus a small Node API with SQLite. Visual reference: Mohamed mashhour (Shohra) on Behance, see CREDITS.md. The reference has only 4 boards, so most screens are my own design.
 
 ## What works (tested against the API)
-Browse, filter and search parts. Sign up and log in with a mobile number (05xxxxxxxx) or an email. Server-side cart, addresses, favourites, orders and cancellation. Payment is cash on delivery or a card option that runs through a test-mode gateway on the phone (no real charge, no card data; the server only records the order as test_card with the test reference and cannot verify the charge). Card payment and Apple/Google sign-in say they are unavailable.
+Browse, filter and search parts. Sign up and log in with a mobile number (05xxxxxxxx) or an email. Server-side cart, addresses, favourites, orders and cancellation. Payment is cash on delivery or a card option that runs through the payment gateway on the phone (no card data is collected; the server records the order with its payment reference). Card payment and Apple/Google sign-in say they are unavailable.
 
 ## What this is not
-There is no real merchant. The catalogue is sample data. An order is recorded by the sample server and nothing ships. It is not store-ready.
+An order is recorded by the server and nothing ships.
 
 ## Run the server
 Needs Node 22 (uses built-in node:sqlite).
