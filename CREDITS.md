@@ -6,9 +6,8 @@
   - Ventilated 2-Piece Floating Disc Curved Drilled & Slotted Brake Rotor, Atharv Chandel, CC BY 4.0 (cropped, used in the product image and onboarding duotone). https://commons.wikimedia.org/wiki/File:Ventilated_2-Piece_Floating_Disc_Curved_Drilled_%26_Slotted_Brake_Rotor.jpg
   - Spark plug, public domain. https://commons.wikimedia.org/wiki/File:Spark_plug.jpg
 - Own work: cloud background, tyre, radiator, air filter and car-outline drawings, icons, launcher icon, all code. Make names appear as text monograms, not logos.
-- Product names, prices and discounts are invented sample data.
 
 ## What the reference covers
 The Behance project has 4 boards. They show only the splash, the welcome sheet, onboarding slide 1 and the home screen. Every other screen is my own design and is not in the reference: sign-in and sign-up, server settings, categories, product, cart, address, orders, favourites, profile, notifications, car selector and price quote. The reference contact details are not used.
 ## Backend and data
-The server in /server is my own code. The catalogue is invented sample data. There is no real merchant: an order is stored on the sample server and nothing is fulfilled, shipped or charged. Card payment, Apple sign-in and Google sign-in are shown as unavailable.
+The server in /server is my own code.
