@@ -224,7 +224,7 @@ export function Home({go}: Nav) {
           </View>
           <View style={{...row, gap: 10, marginTop: 18}}>
             <Chip label="استكشف" on={tab === 'explore'} onPress={() => setTab('explore')} />
-            <Chip label="خصيصاً لك" on={tab === 'you'} onPress={() => setTab('you')} />
+            <Chip label="مقترحة لك" on={tab === 'you'} onPress={() => setTab('you')} />
             <View style={{flex: 1, ...row, height: 40, borderRadius: 20, backgroundColor: 'rgba(255,255,255,0.9)', paddingHorizontal: 12, gap: 8}}>
               <Ic n="search" c="g" s={18} />
               <TextInput value={q} onChangeText={setQ} placeholder="البحث" placeholderTextColor={C.greyText} style={{flex: 1, fontFamily: F.reg, fontSize: 13, color: C.navy, textAlign: 'right', padding: 0}} accessibilityLabel="بحث" />
@@ -237,7 +237,7 @@ export function Home({go}: Nav) {
             </View>
           ) : (
             <>
-              <Sec sub={tab === 'you' ? 'مناسبة لسيارتك' : 'عروض قطع الغيار'} title={tab === 'you' ? 'خصيصاً لسيارتك' : 'لا تفوتك العروض'} flame={tab !== 'you'} />
+              <Sec sub={tab === 'you' ? 'مناسبة لسيارتك' : 'تخفيضات على القطع'} title={tab === 'you' ? 'قطع تناسب سيارتك' : 'خصومات الأسبوع'} flame={tab !== 'you'} />
             </>
           )}
         </View>
@@ -247,7 +247,7 @@ export function Home({go}: Nav) {
               {list.map(p => <Card key={p.id} p={p} onPress={() => go('product', {id: p.id})} />)}
             </HScroll>
             <View style={{paddingHorizontal: 18}}>
-              <Sec sub="عروض قطع الغيار" title="تسوق بالماركة" />
+              <Sec sub="تخفيضات على القطع" title="اختر ماركة سيارتك" />
             </View>
             <HScroll>
               {MAKES.map(m => (
@@ -265,7 +265,7 @@ export function Home({go}: Nav) {
                 </View>
                 <Image source={IMG.promo} resizeMode="contain" style={{width: 130, height: 58, opacity: 0.9}} />
               </Tap>
-              <Sec sub="اختر من كل ماركة" title="تصفح على كيفك" />
+              <Sec sub="قطع كل ماركة في مكان واحد" title="كل الأقسام" />
             </View>
             <HScroll>
               {MAKES.map(m => <Chip key={m.id} label={m.ar} on={mk === m.id} onPress={() => setMk(m.id)} />)}
