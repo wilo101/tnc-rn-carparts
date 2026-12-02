@@ -27,7 +27,7 @@ const type = async (t: renderer.ReactTestRenderer, label: string, v: string) => 
 
 test('home shows RTL sections and the four-tab nav, with no study or simulation copy', async () => {
   const t = await mount(signed, [{n: 'home'}]); const s = texts(t);
-  expect(s).toContain('لا تفوتك العروض'); expect(s).toContain('تسوق بالماركة'); expect(s).not.toContain('الدراسة'); expect(s).not.toContain('محاكاة محلية');
+  expect(s).toContain('خصومات الأسبوع'); expect(s).toContain('اختر ماركة سيارتك'); expect(s).not.toContain('الدراسة'); expect(s).not.toContain('محاكاة محلية');
   ['الرئيسية', 'الأقسام', 'السلة', 'حسابي'].forEach(l => expect(t.root.findAll(x => x.props.accessibilityLabel === l).length).toBeGreaterThan(0));
 });
 test('profile has no study card and credits the designer in one line', async () => {
@@ -71,7 +71,7 @@ test('sign-up validates locally, then registers with the server and lands on hom
   await press(t, 'متابعة'); expect(texts(t)).toContain('اكتب اسمك');
   await type(t, 'الاسم', 'محمد'); await type(t, 'بيانات التواصل', '123'); await press(t, 'متابعة'); expect(texts(t)).toContain('رقم جوال سعودي صحيح');
   await type(t, 'بيانات التواصل', '0501234567'); await press(t, 'متابعة'); expect(texts(t)).toContain('كلمة المرور 8 أحرف');
-  await type(t, 'كلمة المرور', 'correct-horse'); await press(t, 'متابعة'); expect(texts(t)).toContain('لا تفوتك العروض');
+  await type(t, 'كلمة المرور', 'correct-horse'); await press(t, 'متابعة'); expect(texts(t)).toContain('خصومات الأسبوع');
   expect(f.calls.find((c: Call) => c.path === '/auth/register').body).toEqual({name: 'محمد', phone: '0501234567', password: 'correct-horse'});
 });
 test('login shows the server error for wrong credentials', async () => {
