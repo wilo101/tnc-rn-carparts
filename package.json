@@ -3,10 +3,10 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
-    "android": "react-native run-android",
-    "ios": "react-native run-ios",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
     "lint": "eslint .",
-    "start": "react-native start",
+    "start": "expo start --dev-client",
     "test": "jest",
     "test:server": "cd server && npm test",
     "e2e": "node --no-warnings e2e/run.mjs",
@@ -17,6 +17,8 @@
     "@op-engineering/op-sqlite": "^19.0.6",
     "@react-native-async-storage/async-storage": "^2.2.0",
     "@reduxjs/toolkit": "^2.16.0",
+    "expo": "^58.1.1",
+    "expo-dev-client": "~58.0.22",
     "react": "19.3.0",
     "react-native": "0.88.1",
     "react-native-encrypted-storage": "4.0.3",
@@ -48,5 +50,6 @@
   },
   "engines": {
     "node": ">= 22.11.0"
-  }
+  },
+  "main": "index.js"
 }

@@ -1,4 +1,17 @@
 {
-  "name": "TNC",
-  "displayName": "TNC"
+  "expo": {
+    "name": "TNC",
+    "slug": "tnc-carparts",
+    "scheme": "exp+tnc-carparts",
+    "version": "1.0.0",
+    "android": {
+      "package": "dev.walaa.tncstudy"
+    },
+    "ios": {
+      "bundleIdentifier": "dev.walaa.tncstudy"
+    },
+    "plugins": [
+      "expo-dev-client"
+    ]
+  }
 }

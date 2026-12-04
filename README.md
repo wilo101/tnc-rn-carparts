@@ -59,3 +59,20 @@ Text colours were checked against their backgrounds by computing WCAG contrast r
 </p>
 
 See COVERAGE.md for what the automated tests cover.
+
+## Expo development build
+
+Use Node.js 22.11 or later and run `npm ci`. On a machine with Android Studio,
+an Android SDK, and a connected device or emulator, run `npm run android`
+to install the project's Expo development build. Use `npm start` for later
+JavaScript edits, and rebuild the app when native dependencies change. Select
+the installed development client, not Expo Go: Expo Go does not include this
+app's native storage modules.
+
+The existing Android project is checked in and retains its app ID and settings.
+Do not run `expo prebuild --clean --platform android` on it.
+On macOS with Xcode, `npm run ios` generates the missing iOS project and
+attempts to build it; a physical iPhone also needs your Apple signing setup.
+
+To verify JavaScript and asset bundling without building native binaries:
+`npx expo export --platform android --platform ios`.
